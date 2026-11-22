@@ -1,4 +1,4 @@
-import { BadgeCheck, Coffee, Droplets, Leaf, Mountain, Sparkles, Utensils, Timer } from "lucide-react";
+import { BadgeCheck, Coffee, Flower2, Droplets, Leaf, Mountain, Sparkles, Utensils, Timer } from "lucide-react";
 import type { ReactNode } from "react";
 import type { StorefrontProduct } from "@/lib/shopify/types";
 import { ProductAccordion } from "./product-accordion";
@@ -49,13 +49,16 @@ export function ProductTeaGuide({ product, description }: { product: StorefrontP
         {steps.map(({ label, value, Icon }) => <li key={label}><Icon aria-hidden="true" strokeWidth={1.5} /><span className={styles.stepLabel}>{label}</span><strong>{value}</strong></li>)}
       </ol>}
       {brew?.instructions && <p className={styles.instructions}>{brew.instructions}</p>}
-      {isRose && <div className={styles.roseNotes}>
-        <h3>For the best rose flavour</h3>
-        <ul>
-          <li><strong>Avoid adding cardamom (elaichi).</strong> Its strong flavour can overpower the delicate rose aroma and taste.</li>
-          <li><strong>Use less sugar.</strong> Rose Tea already has a naturally sweet floral character, so there’s no need to add too much sugar. Adjust it according to your preference.</li>
-        </ul>
-      </div>}
+      {isRose && <aside className={styles.roseNotes}>
+        <Flower2 aria-hidden="true" strokeWidth={1.5} />
+        <div>
+          <h3>Important Notes for Rose Tea</h3>
+          <ul>
+            <li>Do <strong>not add elaichi (cardamom)</strong>, as it can overpower the delicate rose flavour.</li>
+            <li>Use less <strong>sugar</strong>, as rose tea already has a naturally sweet floral taste.</li>
+          </ul>
+        </div>
+      </aside>}
     </ProductAccordion>}
   </div>;
 }

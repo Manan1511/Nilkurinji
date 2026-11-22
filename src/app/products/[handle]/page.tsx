@@ -23,6 +23,18 @@ const CLASSIC_DESCRIPTION = [
   "Made with premium CTC tea leaves sourced directly from Assam, our tea brings together carefully selected BOPSM and BOP grades to create a bold flavour, refreshing aroma and rich tea experience.",
   "We focus on direct sourcing and freshness, avoiding unnecessary waiting periods in the procurement process. Every cup brings you the comforting taste of quality Assam tea, made to be enjoyed every day.",
 ];
+const ROSE_DESCRIPTION = [
+  "Experience the delicate floral aroma and refreshing taste of Nilkurinji Premium Rose Tea, thoughtfully crafted for those who enjoy a soothing and fragrant cup of chai.",
+  "Made with premium CTC tea leaves sourced directly from Assam, this blend brings together the richness of quality tea with the gentle fragrance of rose, creating a beautifully balanced tea experience.",
+  "To preserve its distinctive rose flavour, we recommend enjoying it without adding elaichi (cardamom), as it can overpower the delicate floral notes. Rose tea already has a naturally sweet floral character, so only a little sugar is needed, according to your taste.",
+  "A fragrant, comforting cup to make your everyday tea moments feel special.",
+];
+const ELAICHI_DESCRIPTION = [
+  "Experience the comforting richness of Nilkurinji Premium Elaichi Tea, where the bold taste of premium Assam CTC tea meets the refreshing aroma of cardamom.",
+  "Made with premium CTC tea leaves sourced directly from Assam, this carefully crafted blend brings together selected BOPSM and BOP grades with the distinctive fragrance of elaichi. The result is a rich, aromatic cup of chai with a beautifully balanced flavour.",
+  "Every sip offers the warmth of traditional elaichi chai, making it a perfect choice for your everyday tea moments.",
+];
+const CURATED_DESCRIPTIONS: Record<string, string[]> = { "premium-tea": CLASSIC_DESCRIPTION, "rose-tea": ROSE_DESCRIPTION, "elaichi-tea": ELAICHI_DESCRIPTION };
 const CLASSIC_DETAILS = [
   ["Product Name", "Nilkurinji Premium Classic Tea"],
   ["Product Type", "Premium CTC Tea"],
@@ -37,7 +49,7 @@ const CLASSIC_DETAILS = [
 ];
 
 function descriptionForProduct(product: StorefrontProduct): string {
-  return product.handle === "premium-tea" ? CLASSIC_DESCRIPTION.join("\n\n") : product.description;
+  return CURATED_DESCRIPTIONS[product.handle]?.join("\n\n") ?? product.description;
 }
 
 function teaDetailsForProduct(product: StorefrontProduct): string[][] | null {
@@ -132,7 +144,7 @@ export default async function ProductPage({ params, searchParams }: PageProps) {
   return <div className={styles.page}>
     <nav className={styles.breadcrumb} aria-label="Breadcrumb"><Link href="/shop">Shop</Link><ChevronRight size={14} aria-hidden="true" />{category && <><Link href={category.href}>{category.label}</Link><ChevronRight size={14} aria-hidden="true" /></>}<span>{product.title}</span></nav>
     <ProductVariantImageProvider key={product.id} initialVariantId={initialVariantId}><div className={styles.layout}><ProductGallery images={product.images} variants={product.variants} handle={product.handle} title={product.title} /><ProductDetails className={styles.detail}><h1 id="product-title">{product.title}</h1>{product.comingSoon ? <p className={styles.comingSoon} role="status">Coming Soon!</p> : <ProductPurchasePanel product={product} initialVariantId={initialVariantId} cartEnabled={isShopifyCartEnabled()} checkoutEnabled={isShopifyCheckoutEnabled()} purchasingEnabled={isShopifyCheckoutEnabled()} />}{product.description && <p className={styles.description}>{product.description}</p>}{!product.comingSoon && <TeaDetails product={product} />}</ProductDetails></div></ProductVariantImageProvider>
-    <div className={styles.productInformation}><ProductTeaGuide product={product} description={product.handle === "premium-tea" ? CLASSIC_DESCRIPTION.map((paragraph) => <p key={paragraph}>{paragraph}</p>) : product.description ? <p>{product.description}</p> : undefined} />{(teaDetails || product.details) && <ProductAccordion title="Product Details" Icon={Package}><div className={styles.detailsPanel}>{teaDetails && <table className={styles.detailsTable}><thead><tr><th scope="col">Detail</th><th scope="col">Information</th></tr></thead><tbody>{teaDetails.map(([label, value]) => <tr key={label}><th scope="row">{label}</th><td>{value}</td></tr>)}</tbody></table>}{product.details && <p>{product.details}</p>}</div></ProductAccordion>}{!product.comingSoon && <DeliveryChecker preview={product.isPreview} />}</div>
+    <div className={styles.productInformation}><ProductTeaGuide product={product} description={(CURATED_DESCRIPTIONS[product.handle] ?? (product.description ? [product.description] : [])).map((paragraph) => <p key={paragraph}>{paragraph}</p>)} />{(teaDetails || product.details) && <ProductAccordion title="Product Details" Icon={Package}><div className={styles.detailsPanel}>{teaDetails && <table className={styles.detailsTable}><thead><tr><th scope="col">Detail</th><th scope="col">Information</th></tr></thead><tbody>{teaDetails.map(([label, value]) => <tr key={label}><th scope="row">{label}</th><td>{value}</td></tr>)}</tbody></table>}{product.details && <p>{product.details}</p>}</div></ProductAccordion>}{!product.comingSoon && <DeliveryChecker preview={product.isPreview} />}</div>
     {(product.howItsMade || product.isPreview) && <section className={styles.howItsMade} aria-labelledby="how-its-made-heading">
       <h2 id="how-its-made-heading">How it’s made</h2>
       <p>{product.howItsMade ?? "Production details for this product will appear here once Nilkurinji confirms them."}</p>

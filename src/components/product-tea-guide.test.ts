@@ -27,11 +27,18 @@ describe("product tea guide", () => {
     expect(renderToStaticMarkup(createElement(ProductTeaGuide, { product: makeProduct({ collectionHandles: ["rice"] }) }))).toBe("");
   });
 
+  it("uses the same Tea Guide title for every flavour", () => {
+    for (const handle of ["premium-tea", "rose-tea", "elaichi-tea"]) {
+      const html = renderToStaticMarkup(createElement(ProductTeaGuide, { product: makeProduct({ handle, collectionHandles: ["tea"] }) }));
+      expect(html).toContain("<span>Tea Guide</span>");
+    }
+  });
+
   it("shows rose preparation notes only for Rose Tea", () => {
     const rose = renderToStaticMarkup(createElement(ProductTeaGuide, { product: makeProduct({ handle: "rose-tea", collectionHandles: ["tea"] }) }));
     const classic = renderToStaticMarkup(createElement(ProductTeaGuide, { product: makeProduct({ handle: "premium-tea", collectionHandles: ["tea"] }) }));
-    expect(rose).toContain("Avoid adding cardamom (elaichi).");
-    expect(rose).toContain("Use less sugar.");
-    expect(classic).not.toContain("Avoid adding cardamom");
+    expect(rose).toContain("not add elaichi (cardamom)");
+    expect(rose).toContain("sugar");
+    expect(classic).not.toContain("elaichi (cardamom)");
   });
 });
