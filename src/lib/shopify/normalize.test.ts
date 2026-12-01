@@ -14,6 +14,14 @@ describe("product image fallback", () => {
     expect(normalizeProduct({ ...product, featuredImage }).cardImage?.url).toBe("/images/client-supplied/elaichi-500g-front.webp");
   });
 
+  it("shows the supplied artwork only while Shopify has no media of its own", () => {
+    const shopifyImage = { url: "https://cdn.shopify.com/front.webp", altText: "Front", width: 1448, height: 1086 };
+    const urls = normalizeProduct({ ...product, images: { nodes: [shopifyImage] } }).images.map((image) => image.url);
+    expect(urls[0]).toBe(shopifyImage.url);
+    expect(urls.filter((url) => url.includes("elaichi-"))).toEqual([]);
+    expect(normalizeProduct(product).images.some((image) => image.url.includes("elaichi-1kg-front"))).toBe(true);
+  });
+
   it("does not assign another product's image to an unknown handle", () => {
     expect(normalizeProduct({ ...product, handle: "unknown" }).featuredImage).toBeNull();
   });

@@ -35,8 +35,6 @@ details[open] > .detailsPanel { animation: detailsIn 420ms var(--ease-out) 60ms 
 .content summary:hover { color: var(--forest); }
 .content article + article { margin-top: 28px; }
 .content h3 { font-size: 24px; }
-.byline { font-size: 14px; color: var(--ink-secondary); }
-.stars { display: flex; gap: 4px; color: var(--brand); }
 .related { margin-top: 56px; }
 .grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; }
 @media (max-width: 1279px) { .layout { gap: 32px; } }

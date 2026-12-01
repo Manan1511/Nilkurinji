@@ -88,7 +88,9 @@ function suppliedVariantImage(handle: string, options: { name: string; value: st
 export function normalizeProduct(raw: RawProduct): StorefrontProduct {
   const variants = raw.variants?.nodes ?? [];
   const shopifyImages = uniqueImages([raw.featuredImage, ...(raw.images?.nodes ?? []), ...variants.map((variant) => variant.image)]);
-  const images = uniqueImages([...shopifyImages, ...(CLIENT_PRODUCT_IMAGES[raw.handle] ?? []), ...SHARED_PRODUCT_IMAGES]);
+  // The supplied artwork is only a fallback until the product has its own Shopify media.
+  const productImages = shopifyImages.length > 0 ? shopifyImages : CLIENT_PRODUCT_IMAGES[raw.handle] ?? [];
+  const images = uniqueImages([...productImages, ...SHARED_PRODUCT_IMAGES]);
   const minVariantPrice = raw.priceRange?.minVariantPrice ?? variants[0]?.price ?? null;
   const maxVariantPrice = raw.priceRange?.maxVariantPrice ?? minVariantPrice;
   const collectionHandles = raw.collections?.nodes?.map(({ handle }) => handle) ?? [];

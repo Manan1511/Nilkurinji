@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronRight, Package, Star } from "lucide-react";
+import { ChevronRight, Package } from "lucide-react";
 import { ProductCard } from "@/components/product-card";
 import { ProductGallery } from "@/components/product-gallery";
 import { ProductVariantImageProvider } from "@/components/product-variant-image";
@@ -10,6 +10,9 @@ import { ProductPurchasePanel } from "@/components/product-purchase-panel";
 import { TeaDetails } from "@/components/tea-details";
 import { DeliveryChecker } from "@/components/delivery-checker";
 import { ProductAccordion } from "@/components/product-accordion";
+import { ProductReviews } from "@/components/product-reviews/product-reviews";
+import { getProductReviews } from "@/lib/judgeme/client";
+import type { ReviewSummary } from "@/lib/judgeme/reviews";
 import { ProductTeaGuide } from "@/components/product-tea-guide";
 import { isShopifyCartEnabled, isShopifyCheckoutEnabled } from "@/lib/shopify/checkout-config";
 import { getProduct, getRecommendations } from "@/lib/shopify/catalog";
@@ -84,7 +87,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return productMetadata(result.source === "unavailable" ? null : result.data, handle);
 }
 
-function productJsonLd(product: StorefrontProduct): Record<string, unknown> {
+function productJsonLd(product: StorefrontProduct, reviews: ReviewSummary | null): Record<string, unknown> {
   const price = product.priceRange?.minVariantPrice;
   const available = product.variants.some((variant) => variant.availableForSale);
   const siteUrl = process.env.SITE_URL ?? process.env.URL;
@@ -106,11 +109,11 @@ function productJsonLd(product: StorefrontProduct): Record<string, unknown> {
         ...(canonical ? { url: canonical } : {}),
       },
     } : {}),
-    ...(product.approvedReviews.length ? {
+    ...(reviews && reviews.total > 0 ? {
       aggregateRating: {
         "@type": "AggregateRating",
-        ratingValue: (product.approvedReviews.reduce((sum, review) => sum + review.rating, 0) / product.approvedReviews.length).toFixed(1),
-        reviewCount: product.approvedReviews.length,
+        ratingValue: reviews.average.toFixed(1),
+        reviewCount: reviews.total,
         bestRating: 5,
         worstRating: 1,
       },
@@ -138,6 +141,7 @@ export default async function ProductPage({ params, searchParams }: PageProps) {
   if (!result.data) notFound();
   const product = result.data;
   const teaDetails = teaDetailsForProduct(product);
+  const reviews = product.comingSoon ? null : await getProductReviews(product);
   const requestedVariant = (await searchParams)?.variant;
   const initialVariantId = Array.isArray(requestedVariant) ? requestedVariant[0] : requestedVariant;
   const category = CATEGORIES.find((item) => product.collectionHandles.includes(item.handle));
@@ -149,11 +153,11 @@ export default async function ProductPage({ params, searchParams }: PageProps) {
       <h2 id="how-its-made-heading">How it’s made</h2>
       <p>{product.howItsMade ?? "Production details for this product will appear here once Nilkurinji confirms them."}</p>
     </section>}
-    {(product.faqs.length > 0 || product.approvedReviews.length > 0) && <div className={styles.content}>
+    {product.faqs.length > 0 && <div className={styles.content}>
       {product.faqs.length > 0 && <section><h2>Frequently asked questions</h2>{product.faqs.map((faq) => <details key={faq.question}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</section>}
-      {product.approvedReviews.length > 0 && <section><h2>Customer reviews</h2>{product.approvedReviews.map((review,index) => <article key={`${review.name}-${index}`}><div className={styles.stars} aria-label={`${review.rating} out of 5 stars`}>{Array.from({ length: review.rating }, (_, i) => <Star key={i} size={16} fill="currentColor" aria-hidden="true" />)}</div>{review.title && <h3>{review.title}</h3>}<p>{review.body}</p><p className={styles.byline}>{review.name}{review.date && <> · <time dateTime={review.date}>{new Intl.DateTimeFormat("en-IN", { dateStyle: "medium" }).format(new Date(`${review.date}T00:00:00`))}</time></>}</p></article>)}</section>}
     </div>}
+    {reviews && <ProductReviews handle={product.handle} title={product.title} data={reviews} />}
     <Suspense fallback={null}><RelatedProducts product={product} /></Suspense>
-    {!product.isPreview && !product.comingSoon && product.priceRange && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd(product)).replace(/</g,"\\u003c") }} />}
+    {!product.isPreview && !product.comingSoon && product.priceRange && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd(product, reviews?.status === "ready" ? reviews.summary : null)).replace(/</g,"\\u003c") }} />}
   </div>;
 }
