@@ -1,6 +1,12 @@
 .page { --forest: #062416; --gold: #d8bd7b; --cream: #f5eedc; color: var(--cream); background: var(--forest); overflow: hidden; }
 .page h1, .page h2, .page h3, .page p { margin: 0; }
 .hero { min-height: 440px; display: grid; place-items: center; padding: 95px 24px 62px; text-align: center; background: linear-gradient(180deg, rgba(4, 27, 17, .28), rgba(4, 27, 17, .32)), url('/images/our-story-floral-landscape.webp') center top / cover; }
+.hero, .inspiration { position: relative; }
+/* Fade both sections into the same forest green so the seam between them disappears. */
+.hero::after, .inspiration::before { content: ''; position: absolute; left: 0; right: 0; height: clamp(90px, 22vw, 190px); pointer-events: none; }
+.hero::after { bottom: 0; background: linear-gradient(to bottom, transparent, var(--forest)); }
+.inspiration::before { top: 0; background: linear-gradient(to bottom, var(--forest), transparent); }
+.heroCopy, .inspirationCopy { position: relative; z-index: 1; }
 .heroCopy { max-width: 900px; text-shadow: 0 2px 18px #00190e; }
 .eyebrow { color: var(--gold); font-size: .78rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
 .hero h1 { margin: 18px 0; color: #f6e6be; font-family: Georgia, serif; font-size: clamp(2.8rem, 5.2vw, 5.8rem); font-style: italic; line-height: 1.02; }
