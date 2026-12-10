@@ -26,6 +26,7 @@ export default async function OurStoryPage() {
   const body = page?.body ? sanitizeMerchantHtml(page.body) : "";
 
   return <article className={styles.page}>
+    <div className={styles.intro}>
     <header className={styles.hero}>
       <div className={styles.heroCopy}>
         <p className={styles.eyebrow}>Our Story</p>
@@ -42,6 +43,7 @@ export default async function OurStoryPage() {
         <p>{STORY_PARAGRAPHS[1]}</p>
       </div>
     </section>
+    </div>
 
     <section className={styles.journey} aria-labelledby="journey-heading">
       <div className={styles.sectionHeading}><span /><h2 id="journey-heading">Our Journey</h2><span /></div>

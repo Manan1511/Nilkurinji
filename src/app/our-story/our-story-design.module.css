@@ -1,11 +1,9 @@
 .page { --forest: #062416; --gold: #d8bd7b; --cream: #f5eedc; color: var(--cream); background: var(--forest); overflow: hidden; }
 .page h1, .page h2, .page h3, .page p { margin: 0; }
-.hero { min-height: 440px; display: grid; place-items: center; padding: 95px 24px 62px; text-align: center; background: linear-gradient(180deg, rgba(4, 27, 17, .28), rgba(4, 27, 17, .32)), url('/images/our-story-floral-landscape.webp') center top / cover; }
+/* One landscape runs behind the hero and the inspiration so there is no seam; it deepens to forest green at the bottom. */
+.intro { position: relative; isolation: isolate; background: linear-gradient(180deg, rgba(4, 27, 17, .28) 0%, rgba(4, 27, 17, .32) 40%, rgba(6, 36, 22, .62) 68%, var(--forest) 100%), url('/images/our-story-floral-landscape.webp') 35% top / cover; }
+.hero { min-height: 440px; display: grid; place-items: center; padding: 95px 24px 62px; text-align: center; }
 .hero, .inspiration { position: relative; }
-/* Fade both sections into the same forest green so the seam between them disappears. */
-.hero::after, .inspiration::before { content: ''; position: absolute; left: 0; right: 0; height: clamp(90px, 22vw, 190px); pointer-events: none; }
-.hero::after { bottom: 0; background: linear-gradient(to bottom, transparent, var(--forest)); }
-.inspiration::before { top: 0; background: linear-gradient(to bottom, var(--forest), transparent); }
 .heroCopy, .inspirationCopy { position: relative; z-index: 1; }
 .heroCopy { max-width: 900px; text-shadow: 0 2px 18px #00190e; }
 .eyebrow { color: var(--gold); font-size: .78rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
@@ -14,7 +12,9 @@
 .ornament { display: flex; align-items: center; justify-content: center; gap: 14px; width: 150px; margin: 22px auto 0; color: #b998ce; }
 .ornament::before, .ornament::after { content: ''; height: 1px; flex: 1; background: var(--gold); }
 .ornament svg { width: 24px; height: 24px; }
-.inspiration { min-height: 460px; display: flex; align-items: center; background: linear-gradient(90deg, #062416 0%, rgba(6,36,22,.96) 33%, rgba(6,36,22,.15) 73%), url('/images/our-story-flower.webp') center / cover; }
+.inspiration { min-height: 460px; display: flex; align-items: center; }
+/* The flowers sit on the right and fade out toward the text and the hero above. */
+.inspiration::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: url('/images/our-story-flower.webp') 70% center / cover; -webkit-mask-image: linear-gradient(to right, transparent 33%, #000 80%), linear-gradient(to bottom, transparent 0%, #000 42%, #000 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 33%, #000 80%), linear-gradient(to bottom, transparent 0%, #000 42%, #000 100%); mask-composite: intersect; }
 .inspirationCopy { width: min(47%, 650px); margin-left: max(6%, calc((100% - 1360px) / 2)); padding: 66px 0; }
 .inspiration h2, .sectionHeading h2 { font-family: Georgia, serif; font-size: clamp(2.1rem, 3.4vw, 3.8rem); line-height: 1.08; font-weight: 400; }
 .inspiration h2 { margin: 15px 0 22px; color: #f2dcac; }
@@ -76,11 +76,12 @@
   .shopLink { margin-top: 18px; }
 }
 @media (max-width: 767px) {
-  .hero { min-height: 310px; padding: 54px 20px 36px; background-position: center; }
+  .hero { min-height: 310px; padding: 54px 20px 36px; }
   .hero h1 { font-size: clamp(1.8rem, 8vw, 3.5rem); margin: 13px 0; }
   .heroSubtitle { font-size: 1rem; }
   .ornament { margin-top: 15px; }
-  .inspiration { min-height: 340px; align-items: flex-start; background-position: 61% center; background-image: linear-gradient(90deg, #062416 0%, rgba(6,36,22,.96) 48%, rgba(6,36,22,.48) 82%), url('/images/our-story-flower.webp'); }
+  .inspiration { min-height: 340px; align-items: flex-start; }
+  .inspiration::before { background-position: 61% center; -webkit-mask-image: linear-gradient(to right, transparent 52%, #000 92%), linear-gradient(to bottom, transparent 0%, #000 42%, #000 100%); mask-image: linear-gradient(to right, transparent 52%, #000 92%), linear-gradient(to bottom, transparent 0%, #000 42%, #000 100%); }
   .inspirationCopy { width: min(78%, 410px); margin-left: 0; padding: 35px 0 38px 22px; }
   .inspiration h2 { margin: 10px 0 14px; font-size: clamp(1.7rem, 7vw, 2.3rem); }
   .inspirationCopy > p:last-child, .timeline p, .foundersContent > p, .merchantStory { font-size: 1rem; line-height: 1.6; }
