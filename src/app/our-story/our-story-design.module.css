@@ -2,6 +2,8 @@
 .page h1, .page h2, .page h3, .page p { margin: 0; }
 /* One landscape runs behind the hero and the inspiration so there is no seam; it deepens to forest green at the bottom. */
 .intro { position: relative; isolation: isolate; background: linear-gradient(180deg, rgba(4, 27, 17, .28) 0%, rgba(4, 27, 17, .32) 40%, rgba(6, 36, 22, .62) 68%, var(--forest) 100%), url('/images/our-story-floral-landscape.webp') 35% top / cover; }
+/* Soften the join with the cream header so the landscape does not start on a hard edge. */
+.intro::before { content: ''; position: absolute; inset: 0 0 auto; height: clamp(72px, 18vw, 150px); z-index: 1; pointer-events: none; background: linear-gradient(to bottom, rgb(243 239 227) 0%, rgb(243 239 227 / 94%) 12%, rgb(243 239 227 / 78%) 28%, rgb(243 239 227 / 52%) 46%, rgb(243 239 227 / 27%) 64%, rgb(243 239 227 / 10%) 82%, rgb(243 239 227 / 0%) 100%); }
 .hero { min-height: 440px; display: grid; place-items: center; padding: 95px 24px 62px; text-align: center; }
 .hero, .inspiration { position: relative; }
 .heroCopy, .inspirationCopy { position: relative; z-index: 1; }
