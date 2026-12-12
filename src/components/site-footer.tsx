@@ -14,7 +14,7 @@ export function MobileContactCard({ homepage = false }: { homepage?: boolean } =
     <span className={styles.mobileFeaturePicture} aria-hidden="true">
       <Image
         className={styles.mobileFeatureImage}
-        src="/images/nilkurinji-contact-milk-tea.webp"
+        src="/images/nilkurinji-contact-milk-tea-v3.webp"
         alt=""
         fill
         quality={85}

@@ -44,7 +44,7 @@ describe("Nilkurinji global footer", () => {
   it("renders the redesigned milk-tea help card with gold-accented heading and contact CTA", () => {
     const markup = renderToStaticMarkup(createElement(SiteFooter));
 
-    expect(markup).toContain("nilkurinji-contact-milk-tea.webp");
+    expect(markup).toContain("nilkurinji-contact-milk-tea-v3.webp");
     expect(markup).toContain("botanical-header-left-refined.webp");
     expect(markup).toContain("We’re Here to <em>Help</em>");
     expect(markup).toContain('href="/contact"');
