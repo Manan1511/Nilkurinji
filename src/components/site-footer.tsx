@@ -12,14 +12,39 @@ export function MobileContactCard({ homepage = false }: { homepage?: boolean } =
 
   return <section className={`${styles.mobileFeature} ${homepage ? styles.homeFeature : ""}`} aria-labelledby={headingId}>
     <span className={styles.mobileFeaturePicture} aria-hidden="true">
-      <Image className={styles.mobileFeatureImage} src="/images/nilkurinji-hero-tea-landscape.webp" alt="" fill quality={82} sizes="(max-width: 767px) calc(100vw - 40px), min(1320px, calc(100vw - 128px))" />
+      <Image
+        className={styles.mobileFeatureImage}
+        src="/images/nilkurinji-contact-milk-tea.webp"
+        alt=""
+        fill
+        quality={85}
+        sizes="(max-width: 767px) calc(100vw - 40px), min(1180px, calc(100vw - 96px))"
+      />
     </span>
     <span className={styles.mobileFeatureScrim} aria-hidden="true" />
-    <span className={styles.homeContactMark} aria-hidden="true"><BrandMark /></span>
+    <Image
+      className={styles.contactCornerFlora}
+      src="/images/botanical/botanical-header-left-refined.webp"
+      alt=""
+      width={1433}
+      height={1098}
+      quality={85}
+      aria-hidden="true"
+    />
     <div className={styles.homeContactCopy}>
-      <h2 id={headingId}>We’re Here to Help</h2>
+      <span className={styles.homeContactOrnament} aria-hidden="true">
+        <span className={styles.homeContactRule} />
+        <BrandMark className={styles.homeContactMark} />
+        <span className={styles.homeContactRule} />
+      </span>
+      <h2 id={headingId}>We’re Here to <em>Help</em></h2>
       <p>Questions about our teas or need assistance with your order? We’d love to hear from you.</p>
-      <Link href="/contact">Contact Nilkurinji <ArrowUpRight size={16} aria-hidden="true" /></Link>
+      <Link href="/contact" className={styles.contactCta}>
+        <span>Contact Nilkurinji</span>
+        <span className={styles.contactCtaIcon} aria-hidden="true">
+          <ArrowUpRight size={16} strokeWidth={2} />
+        </span>
+      </Link>
     </div>
   </section>;
 }

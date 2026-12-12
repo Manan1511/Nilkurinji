@@ -40,4 +40,14 @@ describe("Nilkurinji global footer", () => {
     expect(markup).toContain('src="/images/footer-botanical-right.svg"');
     expect(markup.match(/aria-hidden="true"/g)?.length).toBeGreaterThanOrEqual(2);
   });
+
+  it("renders the redesigned milk-tea help card with gold-accented heading and contact CTA", () => {
+    const markup = renderToStaticMarkup(createElement(SiteFooter));
+
+    expect(markup).toContain("nilkurinji-contact-milk-tea.webp");
+    expect(markup).toContain("botanical-header-left-refined.webp");
+    expect(markup).toContain("We’re Here to <em>Help</em>");
+    expect(markup).toContain('href="/contact"');
+    expect(markup).toContain("Contact Nilkurinji");
+  });
 });
