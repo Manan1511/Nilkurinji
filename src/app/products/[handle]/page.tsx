@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronRight, Package } from "lucide-react";
+import { ArrowRight, ChevronRight, Package } from "lucide-react";
 import { ProductCard } from "@/components/product-card";
 import { ProductGallery } from "@/components/product-gallery";
 import { ProductVariantImageProvider } from "@/components/product-variant-image";
@@ -128,11 +128,40 @@ import styles from "./product.module.css";
 import reading from "@/app/reading.module.css";
 
 async function RelatedProducts({ product }: { product: StorefrontProduct }) {
-  if (product.comingSoon) return null;
   const recommendations = await getRecommendations(product);
-  const related = recommendations.source === "unavailable" ? [] : recommendations.data.filter((item) => item.id !== product.id);
+  const related = recommendations.source === "unavailable"
+    ? []
+    : recommendations.data.filter((item) => item.id !== product.id && item.handle !== product.handle);
   if (!related.length) return null;
-  return <section className={styles.related}><h2>You may also like</h2><div className={styles.grid}>{related.slice(0,4).map((item) => <ProductCard key={item.id} product={item} cartEnabled={isShopifyCartEnabled()} checkoutEnabled={isShopifyCheckoutEnabled()} />)}</div></section>;
+  const items = related.slice(0, 4);
+  const isTea = product.collectionHandles.some((handle) => handle === "tea" || handle === "tea-bags");
+
+  return (
+    <section className={styles.related} aria-labelledby="related-flavours-heading">
+      <header className={styles.relatedHeader}>
+        <div>
+          <h2 id="related-flavours-heading">{isTea ? "Explore Other Flavours" : "You May Also Like"}</h2>
+          <p className={styles.relatedSubtitle}>
+            {isTea ? "More tea blends from the Nilkurinji collection you might enjoy." : "More options from the Nilkurinji range."}
+          </p>
+        </div>
+        <Link href={isTea ? "/shop?category=tea" : "/shop"} className={styles.relatedLink}>
+          <span>View all</span>
+          <ArrowRight size={15} aria-hidden="true" />
+        </Link>
+      </header>
+      <div className={`${styles.grid}${items.length >= 4 ? ` ${styles.gridFour}` : ""}`}>
+        {items.map((item) => (
+          <ProductCard
+            key={item.id}
+            product={item}
+            cartEnabled={isShopifyCartEnabled()}
+            checkoutEnabled={isShopifyCheckoutEnabled()}
+          />
+        ))}
+      </div>
+    </section>
+  );
 }
 
 export default async function ProductPage({ params, searchParams }: PageProps) {

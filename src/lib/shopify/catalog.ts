@@ -13,7 +13,7 @@ import { getPreviewCollection, getPreviewProduct, PREVIEW_PRODUCTS } from "@/lib
 import { normalizeProduct } from "@/lib/shopify/normalize";
 import { getBuyerIp, shopifyQuery } from "@/lib/shopify/server";
 import type { StorefrontCollection, StorefrontData, StorefrontProduct } from "@/lib/shopify/types";
-import { isComingSoonTea } from "@/lib/product-presentation";
+import { featuredProductsFirst, isComingSoonTea } from "@/lib/product-presentation";
 
 const MASALA_COMING_SOON_HANDLE = "nilkurinji-premium-masala-tea";
 const MASALA_COMING_SOON_PRODUCT: StorefrontProduct = {
@@ -161,13 +161,26 @@ export async function searchProducts(term: string): Promise<StorefrontData<Store
   }
 }
 
+function dedupeOtherProducts(current: StorefrontProduct, candidates: StorefrontProduct[]): StorefrontProduct[] {
+  const seenIds = new Set<string>([current.id]);
+  const seenHandles = new Set<string>([current.handle]);
+  const unique: StorefrontProduct[] = [];
+  for (const item of candidates) {
+    if (seenIds.has(item.id) || seenHandles.has(item.handle)) continue;
+    seenIds.add(item.id);
+    seenHandles.add(item.handle);
+    unique.push(item);
+  }
+  return featuredProductsFirst(unique);
+}
+
 export async function getRecommendations(product: StorefrontProduct): Promise<StorefrontData<StorefrontProduct[]>> {
   const mode = getStorefrontMode();
   if (mode.mode === "preview") {
-    return {
-      source: "preview",
-      data: handlePreviewProducts(product.collectionHandles[0] ?? "").filter((item) => item.id !== product.id),
-    };
+    const primaryHandle = product.collectionHandles[0] ?? "";
+    const sameCollection = primaryHandle ? handlePreviewProducts(primaryHandle) : [];
+    const combined = dedupeOtherProducts(product, [...sameCollection, ...PREVIEW_PRODUCTS]);
+    return { source: "preview", data: combined };
   }
   if (mode.mode === "unavailable") return unavailable(mode.reason);
 
@@ -177,13 +190,26 @@ export async function getRecommendations(product: StorefrontProduct): Promise<St
       { productId: product.id },
       { buyerIp: await currentBuyerIp(), tags: ["shopify-products", `shopify-recommendations-${product.handle}`] },
     );
-    const recommended = (data.productRecommendations ?? []).map(normalizeProduct).filter((item) => item.id !== product.id);
-    if (recommended.length || !product.collectionHandles[0]) return { source: "shopify", data: recommended };
+    const recommended = (data.productRecommendations ?? []).map(normalizeProduct);
+    let combined = dedupeOtherProducts(product, recommended);
 
-    const collection = await getCollection(product.collectionHandles[0]);
-    return collection.source === "unavailable"
-      ? unavailable(collection.reason)
-      : { source: "shopify", data: collection.data?.products.filter((item) => item.id !== product.id) ?? [] };
+    const primaryCollection = product.collectionHandles.find((handle) => CATEGORIES.some((category) => category.handle === handle))
+      ?? product.collectionHandles[0];
+    if (combined.length < 4 && primaryCollection) {
+      const collection = await getCollection(primaryCollection);
+      if (collection.source === "shopify" && collection.data) {
+        combined = dedupeOtherProducts(product, [...combined, ...collection.data.products]);
+      }
+    }
+
+    if (combined.length < 3) {
+      const catalog = await getProducts();
+      if (catalog.source === "shopify") {
+        combined = dedupeOtherProducts(product, [...combined, ...catalog.data]);
+      }
+    }
+
+    return { source: "shopify", data: combined };
   } catch {
     return unavailable("Shopify recommendations are temporarily unavailable.");
   }

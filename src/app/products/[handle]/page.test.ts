@@ -23,4 +23,5 @@ it("does not render wishlist controls on related product cards", async () => {
   vi.stubEnv("SHOPIFY_MODE", "preview");
   const markup = renderToStaticMarkup(await ProductPage({ params: Promise.resolve({ handle: "preview-tea-1" }) }));
   expect(markup).not.toContain("wishlist");
+  expect(markup).toContain("Customer Reviews");
 });
