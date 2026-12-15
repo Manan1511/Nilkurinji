@@ -17,4 +17,19 @@ describe("unavailable contact page", () => {
     expect(markup).toContain("Contact information is temporarily unavailable.");
     expect(markup).toContain('href="/shop"');
   });
+
+  it("renders clickable WhatsApp enquiries, email, and social links", async () => {
+    vi.stubEnv("SHOPIFY_MODE", "preview");
+    const markup = renderToStaticMarkup(await ContactPage());
+
+    expect(markup).toContain('href="https://wa.me/918360665870"');
+    expect(markup).toContain('href="https://wa.me/917009480120"');
+    expect(markup).toContain("+91 8360665870");
+    expect(markup).toContain("+91 7009480120");
+    expect(markup).toContain('href="mailto:officialnilkurinji@gmail.com"');
+    expect(markup).toContain("officialnilkurinji@gmail.com");
+    expect(markup).toContain("https://www.instagram.com/nilkurinji_premium_");
+    expect(markup).toContain("https://youtube.com/@nilkurinjipremium?si=5ZEi4tbvq_xO9dbC");
+    expect(markup).toContain("https://www.linkedin.com/company/nilkurinji-premium/");
+  });
 });

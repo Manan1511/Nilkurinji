@@ -46,12 +46,16 @@
 .logo > svg { width: 28px; height: 23px; margin-bottom: 1px; }
 .wordmark { font: 400 22px/1.15 var(--font-logo); letter-spacing: .14em; }
 .descriptor { margin-top: 3px; color: rgb(243 239 227 / 78%); font: 700 8px/1.4 var(--font-body); letter-spacing: .16em; }
-.contact h2,.socialBlock h2 { margin-bottom: 4px; color: var(--paper); font: 400 16px/1.25 var(--font-editorial); }
+.contact h2,.socialBlock h2 { margin-bottom: 6px; color: var(--paper); font: 400 16px/1.25 var(--font-editorial); }
 .contact p { color: rgb(243 239 227 / 80%); font: 400 12px/1.4 var(--font-body); }
-.contact > a,.socials a { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 32px; color: var(--paper); font: 700 12px/1.3 var(--font-body); text-decoration: none; }
-.contact > a:hover,.socials a:hover { color: #e2c987; text-decoration: underline; }
-.socials { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; }
-.socials a { min-height: 28px; }
+.contact > a,.whatsappRow a,.socials a { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 28px; color: var(--paper); font: 700 12px/1.3 var(--font-body); text-decoration: none; }
+.contact > a:hover,.whatsappRow a:hover,.socials a:hover { color: #e2c987; text-decoration: underline; }
+.contactMethod { overflow-wrap: anywhere; }
+.whatsappRow { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 10px; }
+.socials { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 12px; }
+.socials a { gap: 6px; min-height: 32px; }
+.socialIconBadge { display: inline-grid; width: 28px; height: 28px; place-items: center; border: 1px solid rgb(243 239 227 / 28%); border-radius: 50%; transition: border-color var(--motion-fast) ease, background-color var(--motion-fast) ease; }
+.socials a:hover .socialIconBadge,.socials a:focus-visible .socialIconBadge { border-color: #e2c987; background: rgb(226 201 135 / 12%); }
 .signoff { color: var(--paper); font: 400 17px/1.4 var(--font-editorial); }
 .links { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 36px; width: min(1536px,100%); padding: 22px var(--page-gutter) 24px; margin-inline: auto; border-top: 1px solid var(--rule-dark); }
 .links nav { min-width: 0; }
@@ -148,10 +152,17 @@
   .signature,.signatureWithoutSocial { order: 2; display: flex; flex-direction: column; justify-content: center; min-height: auto; padding: 12px var(--page-gutter); }
   .signature .brand,.signatureWithoutSocial .brand { min-height: auto; padding: 0 16px; }
   .logo,.descriptor { color: var(--forest); }
-  .signature .contact,.signature .signoff { display: none; }
+  .signature .signoff { display: none; }
+  .signature .contact { display: flex; min-height: auto; padding: 14px 0 4px; border: 0; }
+  .contact h2 { color: var(--forest); }
+  .contact > a,.whatsappRow a { color: var(--forest); }
+  .contact > a:hover,.whatsappRow a:hover { color: var(--forest-hover); }
   .signature .socialBlock { display: flex; min-height: auto; padding: 12px 0 0; border: 0; }
   .socialBlock h2 { color: var(--forest); }
   .socials a { color: var(--forest); }
+  .socials a:hover { color: var(--forest-hover); }
+  .socialIconBadge { border-color: rgb(22 49 34 / 28%); }
+  .socials a:hover .socialIconBadge,.socials a:focus-visible .socialIconBadge { border-color: var(--forest); background: rgb(22 49 34 / 8%); }
   .bottom { order: 3; align-items: center; text-align: center; border: 0; color: var(--muted); padding-bottom: 24px; }
   .bottom p:last-child { text-align: center; }
 }

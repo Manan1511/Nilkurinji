@@ -7,7 +7,7 @@ import { parseApprovedReviews, parseFaqs } from "@/lib/shopify/product-content";
 import { getBuyerIp, shopifyQuery } from "@/lib/shopify/server";
 import { PREVIEW_PRODUCTS } from "@/lib/shopify/preview";
 import { safeCustomerAccountUrl } from "@/lib/shopify/account-url";
-import { getSocialLinks } from "@/lib/shopify/social-links";
+import { getSocialLinks, mergeSocialLinks } from "@/lib/shopify/social-links";
 import { POST as cartPost } from "@/app/api/cart/route";
 import { NextRequest } from "next/server";
 import { getHomepageContent } from "@/lib/shopify/content";
@@ -117,9 +117,27 @@ describe("commerce safety boundaries", () => {
       facebook_url: "https://evil.example/nilkurinji",
       youtube_url: "http://youtube.com/@nilkurinji",
       pinterest_url: "https://pinterest.com/nilkurinji/",
+      linkedin_url: "https://www.linkedin.com/company/nilkurinji-premium/",
     })).toEqual([
       { label: "Instagram", href: "https://www.instagram.com/nilkurinji/" },
       { label: "Pinterest", href: "https://pinterest.com/nilkurinji/" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/company/nilkurinji-premium/" },
+    ]);
+  });
+
+  it("merges Shopify social links over approved brand defaults per platform", () => {
+    const merged = mergeSocialLinks(
+      [{ label: "Instagram", href: "https://www.instagram.com/custom/" }],
+      [
+        { label: "Instagram", href: "https://www.instagram.com/default/" },
+        { label: "YouTube", href: "https://youtube.com/@nilkurinjipremium" },
+        { label: "LinkedIn", href: "https://www.linkedin.com/company/nilkurinji-premium/" },
+      ],
+    );
+    expect(merged).toEqual([
+      { label: "Instagram", href: "https://www.instagram.com/custom/" },
+      { label: "YouTube", href: "https://youtube.com/@nilkurinjipremium" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/company/nilkurinji-premium/" },
     ]);
   });
 

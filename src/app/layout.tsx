@@ -8,8 +8,9 @@ import { StoreNotice } from "@/components/store-notice";
 import { CartProvider } from "@/components/cart-provider";
 import { RouteTransition } from "@/components/storefront/route-transition";
 import { ScrollRevealObserver } from "@/components/storefront/scroll-reveal";
-import { DEFAULT_DESCRIPTION, SITE_NAME } from "@/lib/site-config";
+import { DEFAULT_DESCRIPTION, DEFAULT_SOCIAL_LINKS, SITE_NAME } from "@/lib/site-config";
 import { getHomepageContent } from "@/lib/shopify/content";
+import { mergeSocialLinks } from "@/lib/shopify/social-links";
 import { getStorefrontMode } from "@/lib/shopify/mode";
 import { isIndexableSite, isShopifyCheckoutEnabled } from "@/lib/shopify/checkout-config";
 import { getEnabledCategoryHandles } from "@/lib/shopify/shop-category";
@@ -66,7 +67,8 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const [settings, enabledCategories] = await Promise.all([getHomepageContent(), getEnabledCategoryHandles()]);
-  const socialLinks = settings.source === "unavailable" ? [] : settings.data.socialLinks;
+  const shopifySocialLinks = settings.source === "unavailable" ? [] : settings.data.socialLinks;
+  const socialLinks = mergeSocialLinks(shopifySocialLinks, DEFAULT_SOCIAL_LINKS);
   const notice = getStorefrontMode().mode !== "live" || !isShopifyCheckoutEnabled();
   return (
     <html lang="en" className={`${displayFont.variable} ${displayItalicFont.variable} ${bodyFont.variable} ${scriptFont.variable} ${logoFont.variable} ${monoFont.variable}`}>

@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import { BrandMark } from "@/components/brand-mark";
-import { CATEGORIES, DEFAULT_CATEGORY_HANDLES } from "@/lib/site-config";
+import { SocialIcon, WhatsAppIcon } from "@/components/social-icon";
+import { CATEGORIES, CONTACT_DETAILS, DEFAULT_CATEGORY_HANDLES } from "@/lib/site-config";
 import { getStorefrontMode } from "@/lib/shopify/mode";
 import type { SocialLink } from "@/lib/shopify/social-links";
 import styles from "./site-footer.module.css";
@@ -64,13 +65,37 @@ export function SiteFooter({ socialLinks = [], enabledCategories = DEFAULT_CATEG
       </div>
       <div className={styles.contact}>
         <h2>Get in touch</h2>
-        <p>Questions about a product or order?</p>
+        <a href={`mailto:${CONTACT_DETAILS.email}`} className={styles.contactMethod}>
+          <Mail size={14} aria-hidden="true" />
+          <span>{CONTACT_DETAILS.email}</span>
+        </a>
+        <div className={styles.whatsappRow} aria-label="WhatsApp enquiries">
+          {CONTACT_DETAILS.whatsappNumbers.map(({ display, waHref }) => (
+            <a key={display} href={waHref} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${display}`}>
+              <WhatsAppIcon size={14} />
+              <span>{display}</span>
+            </a>
+          ))}
+        </div>
         <Link href="/contact">Contact Nilkurinji <ArrowUpRight size={14} aria-hidden="true" /></Link>
       </div>
       {socialLinks.length > 0 && <div className={styles.socialBlock}>
           <h2>Follow Nilkurinji</h2>
           <nav className={styles.socials} aria-label="Nilkurinji social media">
-            {socialLinks.map(({ href, label }) => <a href={href} key={label} target="_blank" rel="noopener noreferrer">{label}<ArrowUpRight size={14} aria-hidden="true" /></a>)}
+            {socialLinks.map(({ href, label }) => (
+              <a
+                href={href}
+                key={label}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Nilkurinji on ${label}`}
+              >
+                <span className={styles.socialIconBadge} aria-hidden="true">
+                  <SocialIcon label={label} size={15} />
+                </span>
+                <span>{label}</span>
+              </a>
+            ))}
           </nav>
       </div>}
       <p className={styles.signoff}>Tea and pantry, for your table.</p>

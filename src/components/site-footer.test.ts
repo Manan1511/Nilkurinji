@@ -50,4 +50,24 @@ describe("Nilkurinji global footer", () => {
     expect(markup).toContain('href="/contact"');
     expect(markup).toContain("Contact Nilkurinji");
   });
+
+  it("renders clickable WhatsApp, email, and social media icon links in the footer", () => {
+    const markup = renderToStaticMarkup(createElement(SiteFooter, {
+      socialLinks: [
+        { label: "Instagram", href: "https://www.instagram.com/nilkurinji_premium_?hvrq=bDl0NDN0Z3BmYjVz&utm_source=qr" },
+        { label: "YouTube", href: "https://youtube.com/@nilkurinjipremium?si=5ZEi4tbvq_xO9dbC" },
+        { label: "LinkedIn", href: "https://www.linkedin.com/company/nilkurinji-premium/" },
+      ],
+    }));
+
+    expect(markup).toContain('href="mailto:officialnilkurinji@gmail.com"');
+    expect(markup).toContain('href="https://wa.me/918360665870"');
+    expect(markup).toContain('href="https://wa.me/917009480120"');
+    expect(markup).toContain("+91 8360665870");
+    expect(markup).toContain("+91 7009480120");
+    expect(markup).toContain("https://www.instagram.com/nilkurinji_premium_");
+    expect(markup).toContain("https://youtube.com/@nilkurinjipremium?si=5ZEi4tbvq_xO9dbC");
+    expect(markup).toContain("https://www.linkedin.com/company/nilkurinji-premium/");
+    expect(markup).toContain('aria-label="Nilkurinji on LinkedIn"');
+  });
 });

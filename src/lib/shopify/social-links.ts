@@ -1,5 +1,5 @@
 export type SocialLink = {
-  label: "Instagram" | "Facebook" | "YouTube" | "Pinterest";
+  label: "Instagram" | "Facebook" | "YouTube" | "Pinterest" | "LinkedIn";
   href: string;
 };
 
@@ -8,6 +8,7 @@ const SOCIAL_HOSTS: Record<SocialLink["label"], string[]> = {
   Facebook: ["facebook.com", "www.facebook.com"],
   YouTube: ["youtube.com", "www.youtube.com", "youtu.be"],
   Pinterest: ["pinterest.com", "www.pinterest.com"],
+  LinkedIn: ["linkedin.com", "www.linkedin.com"],
 };
 
 export function getSocialLinks(fields: Record<string, string>): SocialLink[] {
@@ -23,4 +24,12 @@ export function getSocialLinks(fields: Record<string, string>): SocialLink[] {
       return [];
     }
   });
+}
+
+/** Merge Shopify-configured social URLs with approved brand defaults, preferring Shopify overrides per platform. */
+export function mergeSocialLinks(shopifyLinks: SocialLink[], defaults: readonly SocialLink[]): SocialLink[] {
+  const byLabel = new Map<SocialLink["label"], SocialLink>();
+  for (const link of defaults) byLabel.set(link.label, link);
+  for (const link of shopifyLinks) byLabel.set(link.label, link);
+  return Array.from(byLabel.values());
 }
