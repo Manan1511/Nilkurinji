@@ -55,32 +55,54 @@ export function SiteFooter({ socialLinks = [], enabledCategories = DEFAULT_CATEG
 
   return <footer className={styles.footer}>
     <MobileContactCard />
-    <div className={`${styles.signature} ${socialLinks.length ? "" : styles.signatureWithoutSocial}`}>
+    <div className={styles.signature}>
+      <div className={styles.footerArtwork} aria-hidden="true">
+        <Image className={`${styles.botanical} ${styles.botanicalLeft}`} src="/images/footer-botanical-left.svg" alt="" width={144} height={120} />
+        <Image className={`${styles.botanical} ${styles.botanicalRight}`} src="/images/footer-botanical-right.svg" alt="" width={144} height={120} />
+        <Image
+          className={styles.footerFlowers}
+          src="/images/botanical/kurinji-branch-cascade.webp"
+          alt=""
+          width={1097}
+          height={1200}
+          sizes="(max-width: 767px) 160px, 320px"
+        />
+      </div>
       <div className={styles.brand}>
         <Link href="/" aria-label="Nilkurinji home" className={styles.logo}>
           <BrandMark />
           <span className={styles.wordmark}>NILKURINJI</span>
           <span className={styles.descriptor}>PREMIUM FOOD &amp; BEVERAGES</span>
         </Link>
+        <p className={styles.signoff}>Tea and pantry, for your table.</p>
       </div>
       <div className={styles.contact}>
-        <h2>Get in touch</h2>
-        <a href={`mailto:${CONTACT_DETAILS.email}`} className={styles.contactMethod}>
-          <Mail size={14} aria-hidden="true" />
-          <span>{CONTACT_DETAILS.email}</span>
-        </a>
-        <div className={styles.whatsappRow} aria-label="WhatsApp enquiries">
-          {CONTACT_DETAILS.whatsappNumbers.map(({ display, waHref }) => (
-            <a key={display} href={waHref} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${display}`}>
-              <WhatsAppIcon size={14} />
-              <span>{display}</span>
-            </a>
-          ))}
+        <div className={styles.contactHeader}>
+          <h2>Get in touch</h2>
+          <Link href="/contact" className={styles.contactPageLink}>Contact Nilkurinji <ArrowUpRight size={15} strokeWidth={1.5} aria-hidden="true" /></Link>
         </div>
-        <Link href="/contact">Contact Nilkurinji <ArrowUpRight size={14} aria-hidden="true" /></Link>
-      </div>
-      {socialLinks.length > 0 && <div className={styles.socialBlock}>
-          <h2>Follow Nilkurinji</h2>
+        <div className={styles.contactChannels}>
+          <div>
+            <h3>WhatsApp enquiries</h3>
+            <div className={styles.whatsappRow}>
+              {CONTACT_DETAILS.whatsappNumbers.map(({ display, waHref }) => (
+                <a key={display} href={waHref} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${display}`}>
+                  <WhatsAppIcon size={17} />
+                  <span>{display}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+          <div>
+            <h3>Email</h3>
+            <a href={`mailto:${CONTACT_DETAILS.email}`} className={styles.contactMethod}>
+              <Mail size={17} strokeWidth={1.5} aria-hidden="true" />
+              <span>{CONTACT_DETAILS.email}</span>
+            </a>
+          </div>
+        </div>
+        {socialLinks.length > 0 && <div className={styles.socialBlock}>
+          <h3>Follow Nilkurinji</h3>
           <nav className={styles.socials} aria-label="Nilkurinji social media">
             {socialLinks.map(({ href, label }) => (
               <a
@@ -97,10 +119,8 @@ export function SiteFooter({ socialLinks = [], enabledCategories = DEFAULT_CATEG
               </a>
             ))}
           </nav>
-      </div>}
-      <p className={styles.signoff}>Tea and pantry, for your table.</p>
-      <Image className={`${styles.botanical} ${styles.botanicalLeft}`} src="/images/footer-botanical-left.svg" alt="" aria-hidden="true" width={144} height={120} />
-      <Image className={`${styles.botanical} ${styles.botanicalRight}`} src="/images/footer-botanical-right.svg" alt="" aria-hidden="true" width={144} height={120} />
+        </div>}
+      </div>
     </div>
 
     <div className={styles.links}>
