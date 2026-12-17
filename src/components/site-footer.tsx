@@ -72,18 +72,17 @@ export function SiteFooter({ socialLinks = [], enabledCategories = DEFAULT_CATEG
         <Link href="/" aria-label="Nilkurinji home" className={styles.logo}>
           <BrandMark />
           <span className={styles.wordmark}>NILKURINJI</span>
-          <span className={styles.descriptor}>PREMIUM FOOD &amp; BEVERAGES</span>
+          <span className={styles.descriptor}>Premium Tea</span>
         </Link>
-        <p className={styles.signoff}>Tea and pantry, for your table.</p>
       </div>
-      <div className={styles.contact}>
-        <div className={styles.contactHeader}>
-          <h2>Get in touch</h2>
-          <Link href="/contact" className={styles.contactPageLink}>Contact Nilkurinji <ArrowUpRight size={15} strokeWidth={1.5} aria-hidden="true" /></Link>
-        </div>
+      <section className={styles.contact} aria-labelledby="footer-contact-title">
+        <header className={styles.contactHeader}>
+          <h2 id="footer-contact-title">Get in Touch</h2>
+          <p>Questions about an order, bulk enquiries or partnerships?</p>
+        </header>
         <div className={styles.contactChannels}>
-          <div>
-            <h3>WhatsApp enquiries</h3>
+          <div className={styles.whatsappPanel}>
+            <h3><WhatsAppIcon size={19} /> WhatsApp enquiries</h3>
             <div className={styles.whatsappRow}>
               {CONTACT_DETAILS.whatsappNumbers.map(({ display, waHref }) => (
                 <a key={display} href={waHref} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${display}`}>
@@ -93,16 +92,13 @@ export function SiteFooter({ socialLinks = [], enabledCategories = DEFAULT_CATEG
               ))}
             </div>
           </div>
-          <div>
-            <h3>Email</h3>
-            <a href={`mailto:${CONTACT_DETAILS.email}`} className={styles.contactMethod}>
-              <Mail size={17} strokeWidth={1.5} aria-hidden="true" />
-              <span>{CONTACT_DETAILS.email}</span>
-            </a>
-          </div>
+          <a href={`mailto:${CONTACT_DETAILS.email}`} className={styles.contactMethod}>
+            <span className={styles.emailLabel}><Mail size={19} strokeWidth={1.5} aria-hidden="true" /> Email us</span>
+            <span className={styles.emailAddress}>{CONTACT_DETAILS.email}</span>
+          </a>
         </div>
         {socialLinks.length > 0 && <div className={styles.socialBlock}>
-          <h3>Follow Nilkurinji</h3>
+          <h3>Connect with Nilkurinji</h3>
           <nav className={styles.socials} aria-label="Nilkurinji social media">
             {socialLinks.map(({ href, label }) => (
               <a
@@ -112,15 +108,12 @@ export function SiteFooter({ socialLinks = [], enabledCategories = DEFAULT_CATEG
                 rel="noopener noreferrer"
                 aria-label={`Nilkurinji on ${label}`}
               >
-                <span className={styles.socialIconBadge} aria-hidden="true">
-                  <SocialIcon label={label} size={15} />
-                </span>
-                <span>{label}</span>
+                <SocialIcon label={label} size={20} />
               </a>
             ))}
           </nav>
         </div>}
-      </div>
+      </section>
     </div>
 
     <div className={styles.links}>
