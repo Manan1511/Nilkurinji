@@ -121,12 +121,6 @@
 .featured .depthRight { right: -96px; bottom: -54px; width: clamp(225px,20vw,305px); --foliage-origin: 100% 92%; --foliage-duration: 17s; animation-delay: -13s; }
 
 /* Pale and flowering stems frame the dark information band without competing with its copy. */
-.delivery .left,.delivery .right { opacity: .34; filter: brightness(1.24) saturate(.82); }
-.delivery .left { top: -20px; left: 0; width: clamp(174px, 15vw, 226px); --foliage-origin: 0 8%; }
-.delivery .right { right: 0; bottom: -24px; width: clamp(188px, 16vw, 240px); --foliage-origin: 100% 92%; }
-.delivery .depthLeft,.delivery .depthRight { opacity: .16; filter: brightness(1.34) saturate(.55); }
-.delivery .depthLeft { left: 24px; bottom: 0; width: clamp(148px, 13vw, 196px); --foliage-origin: 0 90%; --foliage-duration: 15s; animation-delay: -8s; }
-.delivery .depthRight { top: -18px; right: 18px; width: clamp(158px, 14vw, 210px); --foliage-origin: 100% 10%; --foliage-duration: 17s; animation-delay: -12s; }
 
 /* Editorial pages use their own branch pair; these are not the home assets. */
 .banner .left { top: -13px; left: -58px; width: 195px; transform: rotate(-9deg); }
@@ -268,11 +262,6 @@
   .featured .depthRight { right: -74px; bottom: -34px; width: clamp(148px,43vw,172px); opacity: .22; }
   .featured .depthLeft,.featured .depthRight { animation-duration: 15s; }
 
-  .delivery .left { top: 0; left: -8px; width: clamp(118px, 34vw, 142px); opacity: .26; }
-  .delivery .right { right: -8px; bottom: 0; width: clamp(128px, 36vw, 150px); opacity: .27; }
-  .delivery .depthLeft { left: 6px; bottom: 0; width: clamp(104px, 30vw, 124px); opacity: .13; }
-  .delivery .depthRight { top: 0; right: 6px; width: clamp(112px, 32vw, 132px); opacity: .13; }
-  .delivery .left,.delivery .right,.delivery .depthLeft,.delivery .depthRight { animation-duration: 15s; }
 
   /* Shop and editorial banners keep foliage at the edges, with copy layered above it. */
   .banner .left,.banner .right { width: clamp(88px, 27vw, 108px); opacity: .48; }

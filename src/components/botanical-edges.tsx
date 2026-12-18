@@ -1,7 +1,7 @@
 import Image from "next/image";
 import styles from "./botanical-edges.module.css";
 
-type BotanicalPlacement = "header" | "home-hero" | "home-story" | "categories" | "featured" | "delivery" | "banner" | "story" | "menu-top" | "menu";
+type BotanicalPlacement = "header" | "home-hero" | "home-story" | "categories" | "featured" | "banner" | "story" | "menu-top" | "menu";
 
 type BotanicalAsset = { src: string; width: number; height: number };
 type BotanicalPair = { left: BotanicalAsset; right: BotanicalAsset };
@@ -26,10 +26,6 @@ const assets: Record<BotanicalPlacement, BotanicalPair> = {
   featured: {
     left: { src: "/images/botanical/botanical-categories-left.webp", width: 683, height: 1024 },
     right: { src: "/images/botanical/botanical-categories-right-kurinji.webp", width: 1024, height: 683 },
-  },
-  delivery: {
-    left: { src: "/images/botanical/botanical-editorial-left.webp", width: 1024, height: 683 },
-    right: { src: "/images/botanical/botanical-editorial-right-kurinji.webp", width: 1024, height: 683 },
   },
   banner: {
     left: { src: "/images/botanical/botanical-editorial-left.webp", width: 1024, height: 683 },
@@ -70,10 +66,6 @@ const depthAssets: Partial<Record<BotanicalPlacement, BotanicalPair>> = {
     left: { src: "/images/botanical/botanical-header-left-refined.webp", width: 1433, height: 1098 },
     right: { src: "/images/botanical/botanical-header-right-refined.webp", width: 1350, height: 1165 },
   },
-  delivery: {
-    left: { src: "/images/botanical/botanical-categories-left.webp", width: 683, height: 1024 },
-    right: { src: "/images/botanical/botanical-header-right-refined.webp", width: 1350, height: 1165 },
-  },
   story: {
     left: { src: "/images/botanical/botanical-header-left.webp", width: 1024, height: 683 },
     right: { src: "/images/botanical/botanical-header-right-refined.webp", width: 1350, height: 1165 },
@@ -100,10 +92,6 @@ const edgeSizes: Record<BotanicalPlacement, { left: string; right: string }> = {
   featured: {
     left: "(max-width: 359px) 112px, (max-width: 767px) clamp(112px, 33vw, 130px), (max-width: 1279px) 180px, clamp(170px, 15vw, 220px)",
     right: "(max-width: 359px) 112px, (max-width: 767px) clamp(112px, 33vw, 130px), (max-width: 1279px) 235px, clamp(220px, 19vw, 280px)",
-  },
-  delivery: {
-    left: "(max-width: 767px) 140px, (max-width: 1279px) 190px, 230px",
-    right: "(max-width: 767px) 150px, (max-width: 1279px) 210px, 250px",
   },
   banner: {
     left: "(max-width: 359px) 88px, (max-width: 767px) clamp(88px, 27vw, 108px), (max-width: 1279px) 150px, 195px",
@@ -141,9 +129,7 @@ export function BotanicalEdges({ placement, textOnly = false }: { placement: Bot
         ? "(max-width: 767px) 145px, (max-width: 1279px) 210px, 260px"
           : placement === "story"
             ? "(max-width: 767px) 132px, (max-width: 1279px) 220px, 260px"
-        : placement === "delivery"
-          ? "(max-width: 767px) 150px, (max-width: 1279px) 220px, 260px"
-          : "(max-width: 767px) 175px, (max-width: 1279px) 240px, 310px";
+            : "(max-width: 767px) 175px, (max-width: 1279px) 240px, 310px";
   const sizes = edgeSizes[placement];
   return (
     <span className={`${styles.edges} ${styles[placement]} ${textOnly ? styles.textOnly : ""}`} aria-hidden="true">

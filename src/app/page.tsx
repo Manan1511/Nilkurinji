@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Landmark, Leaf, ShieldCheck, Truck } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { HomeHero } from "@/components/home/home-hero";
 import { HomeReviews } from "@/components/home/home-reviews";
 import { ReelVideo } from "@/components/home/reel-video";
@@ -59,25 +59,6 @@ function HomeCategories() {
   </section>;
 }
 
-function DeliveryBand() {
-  const items = [
-    { icon: Leaf, title: "Tea & tea bags", body: "Choose a tea format for the way you make a cup." },
-    { icon: Landmark, title: "Rice & pantry", body: "Browse the wider Nilkurinji food range." },
-    { icon: ShieldCheck, title: "Product details", body: "Pack, price and availability come from the product listing." },
-    { icon: Truck, title: "Pan India Delivery", body: "Available delivery options are confirmed at checkout." },
-  ];
-  return <section className={styles.deliveryBand} aria-label="Store information">
-    <BotanicalEdges placement="delivery" />
-    {items.map(({ icon: Icon, title, body }, index) => <div
-      className={`${styles.deliveryItem}${index === 0 ? ` ${styles.deliveryItemFirst}` : ""}${index === 0 || index === 2 ? ` ${styles.deliveryItemMobileRowStart}` : ""}`}
-      key={title}
-    >
-      <Icon size={26} strokeWidth={1.4} aria-hidden="true" />
-      <h3>{title}</h3><p>{body}</p>
-    </div>)}
-  </section>;
-}
-
 export default async function HomePage() {
   return <div className={styles.home} data-homepage="true">
     <HomeHero
@@ -129,7 +110,5 @@ export default async function HomePage() {
     <HomeReviews />
 
     <MobileContactCard homepage />
-
-    <DeliveryBand />
   </div>;
 }

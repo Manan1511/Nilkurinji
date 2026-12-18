@@ -67,17 +67,10 @@
 .reel video.reelPlaying { box-shadow: 0 0 32px 9px rgb(62 112 64 / 42%); }
 .reel figcaption { padding-top: 12px; color: var(--ink); font: 400 clamp(15px, 1.5vw, 18px)/1.3 var(--font-editorial); text-align: center; }
 
-.deliveryBand { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); width: 100%; min-height: 106px; padding: 14px max(var(--page-gutter),calc((100vw - 1280px)/2)); overflow: hidden; color: var(--paper); background: var(--forest); }
-.deliveryItem { position: relative; z-index: 1; display: grid; grid-template-columns: 38px 1fr; grid-template-rows: auto auto; align-content: center; align-items: center; column-gap: 10px; padding: 4px 20px; border-left: 1px solid var(--rule-dark); }
-.deliveryItemFirst { border-left: 0; }
-.deliveryItem > svg { grid-row: 1 / span 2; color: var(--brass); }
-.deliveryItem h3 { color: var(--paper); font: 400 16px/1.25 var(--font-editorial); }
-.deliveryItem p { margin-top: 4px; color: rgb(243 239 227 / 82%); font-size: 12px; line-height: 1.4; }
 
 @media (max-width: 1199px) {
   .hero { min-height: 500px; }
   .heroCopy { padding-inline: clamp(40px, 8vw, 112px); }
-  .deliveryBand { padding-inline: var(--page-gutter); }
 }
 
 @media (max-width: 899px) {
@@ -93,9 +86,6 @@
   .categoryRail { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px clamp(14px,4vw,36px); width: min(740px,100%); margin-top: 24px; }
   .categoryArt { width: min(100%,350px); }
   .categoryLabel { min-height: 76px; }
-  .deliveryBand { grid-template-columns: repeat(2,minmax(0,1fr)); padding: 12px var(--page-gutter); }
-  .deliveryItem { min-height: 74px; }
-  .deliveryItemMobileRowStart { border-left: 0; }
 }
 
 @media (max-width: 767px) {
@@ -145,10 +135,6 @@
   .categoryArt { width: 100%; aspect-ratio: .9; border-radius: 50% 50% 7px 7px / 28% 28% 7px 7px; }
   .categoryLabel { width: 96%; min-height: 70px; margin-top: -15px; padding: 13px 6px 9px; font-size: clamp(15px,4.1vw,18px); }
   .categoryLabelMark { width: 16px; height: 14px; }
-  .deliveryItem { grid-template-columns: 30px 1fr; column-gap: 6px; padding: 5px 8px; }
-  .deliveryItem > svg { width: 22px; height: 22px; }
-  .deliveryItem h3 { font-size: 14px; }
-  .deliveryItem p { font-size: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
